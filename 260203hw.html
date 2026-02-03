@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>권주은, 그녀는 누구인가?</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root{
+      --bg1:#fff7ed; /* warm peach */
+      --bg2:#f0f9ff; /* light sky */
+      --bg3:#fdf2f8; /* soft pink */
+      --card:#ffffffcc;
+      --text:#1f2937;
+      --muted:#4b5563;
+      --line:#e5e7eb;
+      --accent1:#ff4d8d;
+      --accent2:#3b82f6;
+      --accent3:#22c55e;
+      --accent4:#f59e0b;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .15);
+    }
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(255,77,141,.20), transparent 60%),
+        radial-gradient(900px 600px at 85% 15%, rgba(59,130,246,.18), transparent 60%),
+        radial-gradient(1000px 700px at 50% 100%, rgba(34,197,94,.16), transparent 65%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    }
+    /* container */
+    .page{
+      width: min(1050px, 92vw);
+      margin: 32px auto;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 18px;
+      padding: 18px 18px;
+      border-radius: 22px;
+      background: linear-gradient(90deg, rgba(255,77,141,.16), rgba(59,130,246,.14), rgba(34,197,94,.14));
+      border: 1px solid rgba(255,255,255,.65);
+      margin-bottom: 18px;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+    }
+    .brand h1{
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .brand p{
+      font-size: 13px;
+      color: rgba(31,41,55,.72);
+      font-weight: 650;
+    }
+    nav{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      text-decoration:none;
+      font-weight: 800;
+      font-size: 14px;
+      color: rgba(31,41,55,.85);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(0,0,0,.06);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    nav a:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15,23,42,.12);
+    }
+    /* headings */
+    .major-title{
+  background: linear-gradient(90deg, var(--accent4), var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+}
+
+    h1,h2,h3,h4,h5,h6{
+      margin: 18px 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .content h1{
+      font-size: clamp(28px, 3vw, 46px);
+      font-weight: 950;
+      line-height: 1.05;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color: transparent;
+    }
+    h2{ font-size: clamp(22px, 2.3vw, 34px); font-weight: 900; color: #111827; }
+    h3{ font-size: clamp(18px, 2vw, 28px); font-weight: 850; color: #1f2937; }
+    h4{ font-size: 18px; font-weight: 850; color: #374151; }
+    h5{ font-size: 16px; font-weight: 850; color: #4b5563; }
+    h6{ font-size: 14px; font-weight: 900; color: #6b7280; text-transform: uppercase; }
+    p{
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    strong{
+      font-weight: 950;
+      color: #111827;
+    }
+    em, i{
+      color: rgba(31,41,55,.85);
+    }
+    /* highlight */
+    mark{
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 14px 30px rgba(15,23,42,.08);
+    }
+    /* card sections */
+    .card{
+      margin: 18px 0;
+      padding: 18px 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    /* images */
+    img{
+      display:block;
+      width: 100%;
+      max-width: 920px;
+      height: auto;
+      margin: 16px auto;
+      border-radius: 22px;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 18px 50px rgba(15,23,42,.12);
+      transition: transform .25s ease;
+    }
+    img:hover{ transform: translateY(-3px); }
+    figure{
+      margin: 22px 0;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    figcaption{
+      text-align:center;
+      font-weight: 900;
+      margin-top: 12px;
+      color: rgba(31,41,55,.82);
+    }
+    .carousel {
+  display: flex;              /* 이미지 가로 정렬 */
+  gap: 12px;                  /* 이미지 사이 간격 */
+  overflow-x: auto;           /* 옆으로 스크롤 */
+  scroll-snap-type: x mandatory;
+}
+
+.carousel img {
+  width: 260px;
+  height: 300px;
+  object-fit: cover;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  border-radius: 12px;
+}
+
+    hr{
+      margin: 28px 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,.18), transparent);
+    }
+    details{
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 950;
+      color:#111827;
+    }
+    /* video */
+    .video{
+      margin: 20px 0;
+      padding: 14px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    iframe{
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(15,23,42,.12);
+      display:block;
+    }
+    time{
+      display:inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      font-weight: 900;
+      color: rgba(31,41,55,.82);
+    }
+    footer{
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    footer ul{
+      list-style:none;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    footer a{
+      color:#111827;
+      font-weight: 900;
+      text-decoration:none;
+      border-bottom: 2px dotted rgba(0,0,0,.25);
+    }
+    footer a:hover{
+      border-bottom-style: solid;
+    }
+    /* responsive */
+    @media (max-width: 700px){
+      .page{ padding: 18px; }
+      .topbar{ flex-direction:column; align-items:flex-start; }
+      nav{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+<body>
+     
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+       
+        <h1>권주은, 그녀는 누구인가?</h1>
+        <p>머리부터 • 발끝까지 • 뒤져보자</p>
+      </div>
+      <nav>
+        <a href="/info">처녀자리</a>
+        <a href="/info">여자</a>
+        <a href="/info">2n살</a>
+      </nav>
+    </header>
+    <time datetime="2026-02-02">2026년 2월 3일</time>
+    <div class="content">
+      <div class="card">
+        <h2>안녕하세요? 제 소개를 한번 해보겠습니다</h2>
+        <img src="img/IMG_3675.JPG">
+      </div>
+
+      <div class="card">
+        <h1>저는 여행을 좋아해요</h1>
+        <p><i>여행 갈때마다 없던 질병도 생기는 지독한 징크스가 있지만..</i></p>
+        <br>
+        <h2>여행 뿌신 곳</h2>
+      <ul>
+        <li><strong>미국 뉴욕과 펜실베니아 지역</strong></li>
+        
+    <li>
+      <div class="carousel">
+        <img src="img/IMG_6935.jpeg">
+        <img src="img/IMG_7721.JPG">
+        <img src="img/IMG_7219.JPG">
+        <img src="img/LRG_DSC02039.jpg">
+        <img src="img/tmp.jpg">
+        <img src="img/IMG_7587.jpeg">
+        <img src="img/IMG_7599.JPG">
+        <img src="img/IMG_0373.JPG">
+        <img src="img/IMG_0348.JPG">
+        <img src="img/IMG_0018.GIF">
+      </div>
+    </li>
+    <h4>미국 전역에 친척들과 막내 이모가 살고 있어 2달 넘게 여행했던것 같아요</h4>
+<br>
+<li>
+    <h3><strong>태국 방콕</strong></h3>
+
+    <div class="carousel">
+      <img src="img/IMG_4067.jpeg">
+      <img src="img/IMG_4136.jpeg">
+      <img src="img/IMG_3698.JPG">
+      <img src="img/IMG_3887.JPG">
+      <img src="img/IMG_3908.jpeg">
+      <img src="img/IMG_3633.JPG">
+    </div>
+  </li>
+<br>
+<li>
+    <h3><strong>중국 상하이</strong></h3>
+
+    <div class="carousel">
+      <img src="img/IMG_7267.jpeg">
+      <img src="img/IMG_7332.jpeg">
+      
+    </div>
+  </li>
+<br>
+<li>
+    <h3><strong>크로아티아</strong></h3>
+
+    <div class="carousel">
+      <img src="img/IMG_1569.JPG">
+      <img src="img/IMG_1572.JPG">
+      <img src="img/IMG_2833.JPG">
+      <img src="img/IMG_1863.JPG">
+      <img src="img/IMG_1873.jpeg">
+      <img src="img/IMG_2074.jpeg">
+      <img src="img/IMG_2629.jpeg">
+      
+    </div>
+  </li>
+<br>
+<li>
+    <h3><strong>몬테네그로</strong></h3>
+
+    <div class="carousel">
+      <img src="img/IMG_2484.jpeg">
+      <img src="img/IMG_2556.jpeg">
+      <img src="img/IMG_2568.jpeg">
+     
+    </div>
+  </li>
+<br>
+<li>
+    <h3><strong>일본 오키나와</strong></h3>
+
+    <div class="carousel">
+      <img src="img/IMG_3720.jpeg">
+      <img src="img/IMG_3732.jpeg">
+      <img src="img/IMG_3735.jpeg">
+     
+    </div>
+  </li>
+<br>
+  </ul>
+</div>
+      
+
+      <main>
+        <article class="card">
+          <h1>저는 취미도 꽤 있습니다</h1>
+          <p>실력이 뛰어나지 않아 문제지만..발 담군게 많습니다</p>
+          <ol><strong>
+           <li>
+                <h3><strong>그림 그리기</strong></h3>
+                      <div class="carousel">
+      <img src="img/IMG_5175.jpeg">
+      <img src="img/IMG_5961.jpeg">
+      <img src="img/IMG_9507.jpeg">
+      <img src="img/IMG_9484.JPG">
+            </li>
+<h4>정식으로 배운적은 없고 대부분 그냥 사진 보고 따라 그립니다</h4>
+            <br>
+<li>
+                <h3><strong>와인 수집 및 꼴깍꼴깍</strong></h3>
+                      <div class="carousel">
+      <img src="img/IMG_0912.JPG">
+      <img src="img/IMG_0358.jpeg">
+      <img src="img/IMG_0075.jpeg">
+            </li>
+            <br>
+
+            <li>
+                <h3><strong>턴테이블로 LP 듣기</strong></h3>
+                      <div class="carousel">
+      <img src="img/336A9548-C3D8-4B35-904B-51EE4B5199BB.jpg">
+      <img src="img/IMG_1531.jpeg">
+            </li>
+            <br>
+            <li>
+                <h3><strong>필름 카메라로 사진 찰칵!</strong></h3>
+                      <div class="carousel">
+      <img src="img/IMG_4376.JPG">
+      <img src="img/IMG_4385.JPG">
+      <img src="img/IMG_4387.JPG">
+      <img src="img/IMG_4319.JPG">
+      <img src="img/IMG_4253.JPG">
+      <img src="img/IMG_1317.JPG">
+      <img src="img/IMG_1287.JPG">
+            </li>
+            <br>
+ <li>
+                <h3><strong>볼링! 공 데구르르...</strong></h3>
+                      <div class="carousel">
+      <img src="img/IMG_6612.JPG">
+    
+            </li>
+            <h4>제 최고 점수...147</h4>
+            <br>
+
+          </strong>
+           
+
+      
+  
+    </div>
+          </ol>
+        </article>
+
+ <div class="card">
+  <h1>Hoxy...제 전공을 아세요?</h1>
+
+  <h2 class="major-title">바로 바로 바로 임상병리학과!</h2>
+
+  <div class="carousel">
+    <img src="img/IMG_6989.jpeg">
+    <img src="img/IMG_6990.jpeg">
+    <img src="img/IMG_3521.jpeg">
+    <img src="img/IMG_0517.JPG">
+    <img src="img/IMG_5941.JPG">
+    <img src="img/IMG_5940.JPG">
+
+      </div>
+      <h3>그래서 그게 뭔데 싶죠?</h3>
+      <h3>어느 파트에 가냐에 따라 다르지만</h3>
+      <h3>병원 갔을때 채혈해주시는 분, 심장 초음파 찍어주는 분 등</h3>
+      <h3>채혈, 배양, 암 진단 등 신기한 일을 하는 직업입니다</h3>
+      <h3>신입생때 학과장님께 끌려가서 논문을 영문으로 번역하기도 했지만</h3>
+      <h3>지금은 여러분과 함께 프로덕트 디자이너를 꿈꾸고 있습니다!</h3>
+    
+     
+     
+
+
+      <footer>
+        <ul>
+          <li><a href="/notice">여기까지</a></li>
+          <li>읽으셨어요?</li>
+          <li>와우!</li>
+          <li>대단히</li>
+          <li>감사합니다</li>
+        </ul>
+        <p>copyright © 2026 Jooeun Kwon. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
+index.html
